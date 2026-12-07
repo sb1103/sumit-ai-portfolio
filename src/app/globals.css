@@ -24,3 +24,408 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* =================================
+   AI ANIMATED BACKGROUND
+================================= */
+
+.ai-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0c0d13;
+}
+/* Full-page neural network canvas */
+
+.ai-network-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ai-network-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Subtle technical grid */
+
+.ai-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.12) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Glowing gradients */
+
+.ai-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.12;
+  animation: aiGlow 16s ease-in-out infinite alternate;
+}
+
+.ai-glow-one {
+  top: 5%;
+  left: 5%;
+  background: #7c3aed;
+}
+
+.ai-glow-two {
+  top: 35%;
+  right: 0;
+  background: #0891b2;
+  animation-delay: -5s;
+}
+
+.ai-glow-three {
+  bottom: 0;
+  left: 40%;
+  background: #4f46e5;
+  animation-delay: -9s;
+}
+
+/* Floating particles */
+
+
+/* Floating particles */
+
+.ai-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ai-particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 10px 2px rgba(139, 92, 246, 0.7);
+  opacity: 0.7;
+  animation: aiParticle 12s ease-in-out infinite;
+}
+
+@keyframes aiParticle {
+  0%, 100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-35px) scale(1.5);
+    opacity: 0.9;
+  }
+}
+
+
+/* Individual particle positions */
+
+.ai-particles span:nth-child(1) { left: 8%; top: 15%; }
+.ai-particles span:nth-child(2) { left: 22%; top: 35%; }
+.ai-particles span:nth-child(3) { left: 37%; top: 12%; }
+.ai-particles span:nth-child(4) { left: 52%; top: 65%; }
+.ai-particles span:nth-child(5) { left: 68%; top: 28%; }
+.ai-particles span:nth-child(6) { left: 85%; top: 18%; }
+.ai-particles span:nth-child(7) { left: 15%; top: 75%; }
+.ai-particles span:nth-child(8) { left: 75%; top: 82%; }
+.ai-particles span:nth-child(9) { left: 45%; top: 42%; }
+.ai-particles span:nth-child(10) { left: 92%; top: 55%; }
+.ai-particles span:nth-child(11) { left: 30%; top: 88%; }
+.ai-particles span:nth-child(12) { left: 60%; top: 8%; }
+.ai-particles span:nth-child(13) { left: 5%; top: 48%; }
+.ai-particles span:nth-child(14) { left: 80%; top: 45%; }
+.ai-particles span:nth-child(15) { left: 48%; top: 90%; }
+.ai-particles span:nth-child(16) { left: 95%; top: 90%; }
+.ai-particles span:nth-child(17) { left: 25%; top: 60%; }
+.ai-particles span:nth-child(18) { left: 70%; top: 60%; }
+.ai-particles span:nth-child(19) { left: 55%; top: 25%; }
+.ai-particles span:nth-child(20) { left: 12%; top: 92%; }
+.ai-particles span:nth-child(21) { left: 88%; top: 35%; }
+.ai-particles span:nth-child(22) { left: 40%; top: 75%; }
+.ai-particles span:nth-child(23) { left: 63%; top: 48%; }
+.ai-particles span:nth-child(24) { left: 18%; top: 25%; }
+
+/* Floating technical labels */
+
+.ai-float {
+  position: absolute;
+  color: rgba(167, 139, 250, 0.23);
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 3px;
+  animation: aiFloat 9s ease-in-out infinite;
+}
+
+.ai-float-one {
+  top: 18%;
+  left: 5%;
+}
+
+.ai-float-two {
+  top: 38%;
+  right: 8%;
+  font-size: 25px;
+}
+
+.ai-float-three {
+  top: 65%;
+  left: 4%;
+  font-size: 11px;
+}
+
+.ai-float-four {
+  top: 82%;
+  right: 12%;
+}
+
+.ai-float-five {
+  top: 48%;
+  left: 48%;
+}
+
+@keyframes aiGlow {
+  from {
+    transform: translate(0, 0) scale(0.9);
+  }
+  to {
+    transform: translate(50px, 35px) scale(1.15);
+  }
+}
+
+@keyframes aiParticle {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-35px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes aiFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-glow,
+  .ai-particles span,
+  .ai-float {
+    animation: none;
+  }
+}
+
+/* Floating technology badges */
+
+@keyframes techFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.tech-float {
+  animation: techFloat 4s ease-in-out infinite;
+}
+
+.tech-float:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.tech-float:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.tech-float:nth-child(4) {
+  animation-delay: 1.5s;
+}
+
+/* AI Neural Network Connections */
+/* AI Neural Network Connections */
+.ai-network {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0.9;
+}
+
+.ai-network svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ai-network line {
+  stroke: #8b5cf6;
+  stroke-width: 1.5;
+  stroke-opacity: 0.65;
+  stroke-dasharray: 5 7;
+  animation: networkFlow 8s linear infinite;
+}
+
+.ai-network circle {
+  fill: #a78bfa;
+  filter: drop-shadow(0 0 6px #8b5cf6);
+  animation: nodePulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes networkFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes nodePulse {
+  from {
+    opacity: 0.4;
+    r: 3;
+  }
+  to {
+    opacity: 1;
+    r: 5;
+  }
+}
+/* Subtle 3D tilt for project cards */
+.project-card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.project-card-3d:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-5px);
+  box-shadow: 0 18px 45px rgba(139, 92, 246, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card-3d {
+    transition: none;
+  }
+
+  .project-card-3d:hover {
+    transform: none;
+  }
+}
+
+/* Animated gradient border for project cards */
+
+/* Animated gradient border for project cards */
+.project-card-3d {
+  position: relative;
+  isolation: isolate;
+}
+
+.project-card-3d > * {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    #8b5cf6,
+    #22d3ee,
+    #8b5cf6
+  );
+  background-size: 200% 200%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: projectBorderFlow 5s linear infinite;
+  transition: opacity 0.35s ease;
+}
+
+.project-card-3d:hover::before {
+  opacity: 1;
+}
+
+@keyframes projectBorderFlow {
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card-3d::before {
+    animation: none;
+  }
+}
+
+/* Scroll reveal animations */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered reveal for project cards */
+
+.project-card-3d.reveal-on-scroll:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.project-card-3d.reveal-on-scroll:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.project-card-3d.reveal-on-scroll:nth-child(4) {
+  transition-delay: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
